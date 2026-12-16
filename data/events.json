@@ -228,8 +228,8 @@
         { "src": "pic/Korea/bibimbap.png", "caption": "Bibimbap topped with a fried egg and colorful vegetables" },
         { "src": "pic/Korea/dalgona-candy.png", "caption": "Dalgona candy with star, circle, and triangle shapes" }
       ],
-      "walkIn": true,
-      "joinUrl": "",
+      "walkIn": false,
+      "joinUrl": "https://forms.gle/jqLwMrZrxwTnfv2G6",
       "youtubeUrl": "",
       "photoUrl": ""
     },
