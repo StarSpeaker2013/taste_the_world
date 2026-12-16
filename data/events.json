@@ -231,21 +231,6 @@
       "joinUrl": "https://forms.gle/jqLwMrZrxwTnfv2G6",
       "youtubeUrl": "",
       "photoUrl": ""
-    },
-    {
-      "id": "coming-soon-2027-06",
-      "title": "🔜 Coming Soon",
-      "emoji": "🔜",
-      "date": "2027-06-06",
-      "dateLabel": "Sun, Jun 6, 2027 • 4:00 – 5:30 PM",
-      "monthLabel": "Jun",
-      "location": "Heritage Community Center",
-      "audience": "Family-friendly",
-      "description": "A special season finale is in the works for June 2027! Stay tuned — details will be revealed soon.",
-      "walkIn": true,
-      "joinUrl": "",
-      "youtubeUrl": "",
-      "photoUrl": ""
     }
   ]
 }
