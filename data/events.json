@@ -133,7 +133,6 @@
         "Tobiko / sesame seeds",
         "Soy sauce, wasabi, pickled ginger"
       ],
-      "recapUrl": "japan-event-recap.html",
       "eventPhotos": [
         "pic/Event/2026_10/22.jpeg",
         "pic/Event/2026_10/26.jpeg",
@@ -230,36 +229,6 @@
       ],
       "walkIn": false,
       "joinUrl": "https://forms.gle/jqLwMrZrxwTnfv2G6",
-      "youtubeUrl": "",
-      "photoUrl": ""
-    },
-    {
-      "id": "coming-soon-2027-02",
-      "title": "🔜 Coming Soon",
-      "emoji": "🔜",
-      "date": "2027-02-07",
-      "dateLabel": "Sun, Feb 7, 2027 • 4:00 – 5:30 PM",
-      "monthLabel": "Feb",
-      "location": "Heritage Community Center",
-      "audience": "Family-friendly",
-      "description": "Our February country and dish are still simmering! Stay tuned — the full lineup will be revealed soon.",
-      "walkIn": true,
-      "joinUrl": "",
-      "youtubeUrl": "",
-      "photoUrl": ""
-    },
-    {
-      "id": "coming-soon-2027-03",
-      "title": "🔜 Coming Soon",
-      "emoji": "🔜",
-      "date": "2027-03-07",
-      "dateLabel": "Spring 2027 • monthly meet-ups",
-      "monthLabel": "Spring",
-      "location": "Heritage Community Center",
-      "audience": "Family-friendly",
-      "description": "More hands-on cooking adventures are on the way for spring 2027! Stay tuned — the full lineup will be revealed soon.",
-      "walkIn": true,
-      "joinUrl": "",
       "youtubeUrl": "",
       "photoUrl": ""
     },
