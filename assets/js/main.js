@@ -724,9 +724,20 @@ async function setupHeroCarousel() {
   restart();
 }
 
+function setupWebAnalytics() {
+  if (location.hostname !== "tastetheworld.club") return;
+
+  const beacon = document.createElement("script");
+  beacon.type = "module";
+  beacon.src = "https://static.cloudflareinsights.com/beacon.min.js";
+  beacon.setAttribute("data-cf-beacon", JSON.stringify({ token: "169e3e3a03ed48ac8bbde941b06ae657" }));
+  document.body.appendChild(beacon);
+}
+
 // ---- Boot ----
 function init() {
   injectChrome();
+  setupWebAnalytics();
   setupReveal();
   renderHomeNextEvent();
   renderUpcomingEvents();

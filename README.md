@@ -93,6 +93,8 @@ This repo is already set up for GitHub Pages.
   For carousel folders, update `FOLDERS` in `scripts/build-manifest.js` and run
   `node scripts/build-manifest.js` to generate their image lists.
 - **Colors** — tweak CSS variables in `assets/css/styles.css` under `:root`.
+- **Web analytics** — the shared script loads Cloudflare Web Analytics only
+  on `tastetheworld.club`, so local and preview visits do not count.
 
 **Find the club:** [YouTube](https://www.youtube.com/@tastetheworldclub) ·
 [Instagram](https://www.instagram.com/tastetheworld.club/) ·
