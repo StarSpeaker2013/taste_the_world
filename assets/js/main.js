@@ -6,13 +6,14 @@
 const SITE_NAME = "Taste the World";
 const SITE_LOGO = "logo.png";   // shown in nav, replaces emoji if present
 const SITE_EMOJI = "🌍";        // fallback if no logo image
-const YOUTUBE_URL = "https://www.youtube.com/@Letstastetheworld-w2u";
+const YOUTUBE_URL = "https://www.youtube.com/@tastetheworldclub";
+const INSTAGRAM_URL = "https://www.instagram.com/tastetheworld.club/";
 const GITHUB_URL = "https://github.com/StarSpeaker2013/taste_the_world";
 const CONTACT_EMAIL = "tastetheworldclub@gmail.com";
 
 // ---- Join-Us options shown in the modal (edit here site-wide) ----
 const JOIN_FORM_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdL-Aq02keZZsdgJH57eDbtHjSxjwm_f60ij9ETdrwIEyZvjA/viewform?usp=dialog";
-const JOIN_DISCORD_URL = "#"; // optional: paste your Discord invite URL here
+const JOIN_DISCORD_URL = "https://discord.gg/hh5T7wAz4";
 
 // Kick-Off (June 14) dedicated RSVP form — includes waiver, allergy, etc.
 const KICKOFF_RSVP_URL = "https://docs.google.com/forms/d/e/1FAIpQLScYoGW7gK5VGsl7YRMzsSXBXELZYWC3IPuo9j2V59iEnRg8FA/viewform";
@@ -21,8 +22,8 @@ const JOIN_OPTIONS = [
     key: "discord",
     icon: "🎮",
     title: "Discord Server",
-    desc: "Scan or tap to hop into our Discord community.",
-    qr: "pic/discord-qr.png",
+    desc: "Join our Discord community.",
+    cta: "Join Discord ↗",
     url: JOIN_DISCORD_URL,
   },
   {
@@ -58,9 +59,7 @@ const NAV_LINKS = [
   { href: "about.html",       label: "About" },
   { href: "events.html",      label: "Events" },
   { href: "past-events.html", label: "Past Events" },
-  { href: "teams.html",       label: "Teams" },
   { href: "videos.html",      label: "Videos" },
-  { href: "mascot.html",      label: "Mascot" },
 ];
 
 // ---- Build nav HTML ----
@@ -125,6 +124,10 @@ function renderFooter() {
         <a href="mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent('Hello from ' + SITE_NAME + ' website')}">📮 Contact Us</a>
         &nbsp;•&nbsp;
         <a href="${YOUTUBE_URL}" target="_blank" rel="noopener">YouTube</a>
+        &nbsp;•&nbsp;
+        <a href="${INSTAGRAM_URL}" target="_blank" rel="noopener">Instagram</a>
+        &nbsp;•&nbsp;
+        <a href="${JOIN_DISCORD_URL}" target="_blank" rel="noopener">Discord</a>
       </p>
     </footer>
   `;
@@ -142,7 +145,7 @@ function injectChrome() {
 }
 
 // =========================================================
-// Join-Us modal (Form / WeChat QR / Discord QR)
+// Join-Us modal (Form / WeChat QR / Discord invite)
 // =========================================================
 function joinOptionHtml(o) {
   const media = o.qr
@@ -230,9 +233,9 @@ document.addEventListener("click", (e) => {
   }
 });
 
-// ---- Reveal-on-scroll for any .dyk-card / .reveal ----
+// ---- Reveal-on-scroll for .reveal elements ----
 function setupReveal() {
-  const items = document.querySelectorAll(".dyk-card, .reveal");
+  const items = document.querySelectorAll(".reveal");
   if (!("IntersectionObserver" in window)) {
     items.forEach((el) => el.classList.add("visible"));
     return;
@@ -376,6 +379,10 @@ function eventCardHtml(e, { past = false } = {}) {
        </span>`
     : "";
 
+  const host = past && e.host
+    ? `<p>Hosted by <a href="about.html#${e.host.profileId}">${e.host.name}</a></p>`
+    : "";
+
   return `
     <div class="event reveal" id="${e.id}">
       <div class="event-date">
@@ -388,6 +395,7 @@ function eventCardHtml(e, { past = false } = {}) {
         ${gallery}
         <p>${e.description || ""}</p>
         <small>📅 ${dateLine} &nbsp;•&nbsp; 📍 ${e.location || "Location TBA"} &nbsp;•&nbsp; ${e.audience || ""}</small>
+        ${host}
         ${notice}
         ${rsvpBadge}
         ${eventPhotos}
@@ -636,6 +644,9 @@ async function renderPastEvents() {
 
   mount.innerHTML = past.map(e => eventCardHtml(e, { past: true })).join("");
   setupReveal();
+  // Event anchors only exist after the archive data has loaded.
+  const target = document.getElementById(location.hash.slice(1));
+  if (target && mount.contains(target)) target.scrollIntoView({ behavior: "instant" });
 }
 
 // ---- Hero photo carousel (home page) ----

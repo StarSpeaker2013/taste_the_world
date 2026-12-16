@@ -78,8 +78,8 @@
         <span class="sticker top-left">📸 Moments</span>
         <span class="sticker bot-right">New photos!</span>
         <div class="video-frame carousel" id="hero-carousel"
-             data-images-dir="pic/Event/2026_10"
-             data-alt="Taste the World Japan event photo"
+             data-images-dir="pic/Event/2026_12"
+             data-alt="Taste the World December Christmas special photo"
              aria-label="Event photo highlights">
           <div class="carousel-dots" id="hero-carousel-dots" aria-hidden="true"></div>
         </div>
@@ -90,70 +90,30 @@
   <!-- ===== NEXT-UP EVENT BANNER (auto-rendered from data/events.json) ===== -->
   <div id="home-next-event"></div>
 
-  <!-- ===== DID YOU KNOW ===== -->
-  <section class="dyk">
+  <section aria-labelledby="meal-challenge-title">
     <div class="container">
-      <h2>Did you <em>know…</em>?</h2>
-      <div class="dyk-list">
-        <div class="dyk-card">
-          <span class="emoji">🫖</span>
-          <strong>Tea & Revolution</strong>
-          Tea helped start the American Revolution.
-        </div>
-        <div class="dyk-card">
-          <span class="emoji">🥣</span>
-          <strong>Whose borscht?</strong>
-          Many countries claim borscht as their national dish.
-        </div>
-        <div class="dyk-card">
-          <span class="emoji">🐪</span>
-          <strong>More than silk</strong>
-          The Silk Road carried more than silk — food, spices, and ideas.
-        </div>
-        <div class="dyk-card">
-          <span class="emoji">🥔</span>
-          <strong>One little potato</strong>
-          The potato changed the course of European history.
-        </div>
+      <div class="card mustard center">
+        <h2 id="meal-challenge-title">Help Us Share 1,000 Meals</h2>
+        <p>Our club is taking on a ShareTheMeal challenge: together, we aim to provide 1,000 meals to people facing hunger. Every meal brings us closer to our goal.</p>
+        <a class="btn primary" href="https://sharethemeal.org/en-us/challenges/2d4f757b-17c8-4b9e-817c-1a5cfa3a4d40?adjust_t=siep6tcd&amp;hl=en-US" target="_blank" rel="noopener">Donate on ShareTheMeal ↗</a>
       </div>
     </div>
   </section>
 
-  <!-- ===== WHAT WE DO ===== -->
-  <section>
+  <section class="food-map" aria-labelledby="food-map-title">
     <div class="container">
       <div class="section-title">
-        <span class="tag">What we do</span>
-        <h2>Ways to taste the world</h2>
-        <p>From your living room to a kitchen full of friends — pick your flavor.</p>
+        <h2 id="food-map-title">Our culinary world map</h2>
+        <p>Explore the countries featured at our past cooking events. Pick a country below to revisit the dishes we made.</p>
       </div>
-
-      <div class="cards">
-        <div class="card teal">
-          <span class="icon">🎬</span>
-          <h3>Weekly Videos</h3>
-          <p>A new short video each week about the story behind a dish and how to make it.</p>
-          <a href="videos.html">Watch episodes →</a>
-        </div>
-        <div class="card mustard">
-          <span class="icon">🧑‍🍳</span>
-          <h3>Monthly Events</h3>
-          <p>Junior Chefs (older kids) tell the story of a country's food and teach Mini Chefs (younger kids) how to cook it.</p>
-          <a href="events.html">See upcoming →</a>
-        </div>
-        <div class="card terracotta">
-          <span class="icon">🏆</span>
-          <h3>Team Missions</h3>
-          <p>Each crew — a Head Chef, Junior Chefs, and Mini Chefs — draws a mission, then brings it to life their own way: a story, a skit, a song, a video — plus the dish itself.</p>
-          <a href="teams.html">How it works →</a>
-        </div>
-        <div class="card plum">
-          <span class="icon">🎉</span>
-          <h3>Special Events</h3>
-          <p>International Day, China Day, visits to senior homes to share the foods of generations past — and more.</p>
-          <a href="events.html">Join the next one →</a>
-        </div>
-      </div>
+      <img class="food-map-image" src="assets/world-map.svg" width="1000" height="500" loading="lazy"
+           alt="World map highlighting Vietnam, China, Japan, and Thailand in orange." />
+      <ul class="food-map-links" aria-label="Countries featured at past events" role="list">
+        <li><a href="past-events.html#vietnam-springroll-pandan-2026">Vietnam</a></li>
+        <li><a href="past-events.html#china-mooncake-2026">China</a></li>
+        <li><a href="past-events.html#japan-sushi-2026">Japan</a></li>
+        <li><a href="past-events.html#thailand-loy-krathong-2026">Thailand</a></li>
+      </ul>
     </div>
   </section>
 

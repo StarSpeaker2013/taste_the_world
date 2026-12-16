@@ -361,54 +361,44 @@ section {
 .sticker.top-left  { top: -14px; left: -10px; transform: rotate(-8deg); background: var(--teal); color: #fff; }
 .sticker.bot-right { bottom: -14px; right: -10px; transform: rotate(6deg); background: var(--terracotta); color: #fff; }
 
-/* ---------- Did you know ---------- */
-.dyk {
+/* ---------- Cooking map ---------- */
+.food-map {
   background:
     linear-gradient(180deg, rgba(255,255,255,.6), rgba(255,255,255,.2)),
     var(--cream-2);
   border-top: 4px dashed var(--terracotta);
   border-bottom: 4px dashed var(--terracotta);
 }
-.dyk h2 {
-  text-align: center;
-  margin-bottom: 1.5rem;
-}
-.dyk h2 em {
-  font-style: normal;
-  color: var(--terracotta);
-}
-
-.dyk-list {
-  display: grid;
-  gap: 1.2rem;
-  max-width: 720px;
+.food-map-image {
+  width: 100%;
+  max-width: 900px;
+  height: auto;
   margin-inline: auto;
-}
-.dyk-card {
-  background: #fff;
   border: 3px solid var(--ink);
   border-radius: var(--radius);
-  padding: 1.2rem 1.4rem;
   box-shadow: var(--shadow);
-  position: relative;
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity .6s ease, transform .6s ease;
 }
-.dyk-card.visible { opacity: 1; transform: translateY(0); }
-.dyk-card:nth-child(odd)  { rotate: -1deg; }
-.dyk-card:nth-child(even) { rotate:  1deg; }
-.dyk-card .emoji {
-  font-size: 2rem;
-  margin-right: .5rem;
+.food-map-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .6rem;
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
 }
-.dyk-card strong {
-  color: var(--plum);
-  font-family: var(--font-display);
-  font-size: 1.1rem;
+.food-map-links a {
   display: block;
-  margin-bottom: .2rem;
+  padding: .55rem 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--ink);
 }
+.food-map-links a:hover,
+.food-map-links a:focus-visible { background: var(--mustard); }
+#past-events .event,
+.leadership-profile { scroll-margin-top: 6rem; }
 
 /* ---------- Manifesto ---------- */
 .manifesto {
@@ -438,6 +428,8 @@ section {
   grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
   gap: 1.4rem;
 }
+.leadership-team { padding: 0; }
+.leadership-cards { grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
 .card {
   background: #fff;
   border: 3px solid var(--ink);

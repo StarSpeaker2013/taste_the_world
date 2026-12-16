@@ -28,6 +28,7 @@
     },
     {
       "id": "vietnam-springroll-pandan-2026",
+      "host": { "name": "Abby", "profileId": "abby" },
       "title": "Vietnam — Fresh Spring Rolls & Pandan Sweets",
       "emoji": "🌿",
       "date": "2026-08-02",
@@ -69,6 +70,7 @@
     },
     {
       "id": "china-mooncake-2026",
+      "host": { "name": "Andy", "profileId": "andy-wang" },
       "title": "China — Mid-Autumn Mooncakes",
       "emoji": "🥮",
       "date": "2026-09-06",
@@ -107,13 +109,14 @@
     },
     {
       "id": "japan-sushi-2026",
-      "title": "Japan & Korea — Sushi and Gimbap",
+      "host": { "name": "Raina", "profileId": "raina" },
+      "title": "Japan — Sushi",
       "emoji": "🍣",
       "date": "2026-10-04",
       "dateLabel": "Sun, Oct 4, 2026 • 4:00 – 5:45 PM",
       "location": "Harvard Community Center, 14701 Harvard Ave, Irvine, CA 92606",
       "audience": "Family-friendly",
-      "description": "Do you know how sushi began or how many kinds of sushi there are? This October, we'll explore the stories and varieties of sushi, then make Japanese sushi and Korean gimbap together. Come roll, taste, and discover with us!",
+      "description": "At our October Japan event, we explored the origins and varieties of sushi and made Japanese sushi together. We also rolled Korean gimbap as a companion dish.",
       "flyer": "pic/Japan/sushi-flyer-en.svg",
       "flyerZh": "pic/Japan/sushi-flyer-zh.svg",
       "highlights": [
@@ -148,6 +151,7 @@
     },
     {
       "id": "thailand-loy-krathong-2026",
+      "host": { "name": "Victoria", "profileId": "victoria" },
       "title": "Thailand — Loy Krathong, Bua Loy & Thai Roti",
       "emoji": "🇹🇭",
       "date": "2026-11-08",
@@ -180,6 +184,7 @@
     },
     {
       "id": "coming-soon-2026-12",
+      "host": { "name": "Abby", "profileId": "abby" },
       "title": "Christmas Special — Sharing Warmth with CHOC",
       "emoji": "🎁",
       "date": "2026-12-06",
@@ -187,28 +192,42 @@
       "monthLabel": "Dec 6",
       "location": "Heritage Park Community Center, next to the library (14301 Yale Ave & Walnut Ave, Irvine, CA 92604)",
       "audience": "Family-friendly | Free admission",
-      "description": "Celebrate Christmas with Taste the World Club and help bring warmth and joy to children at Children's Hospital of Orange County (CHOC)! Thank you for your continued support — this holiday season, let's share the warmth with those who need it. We'll make French chocolate crepes and cheesecake, decorate gingerbread people, and collect gifts for the children at CHOC. This Christmas special is free, thanks to the generous support of CAST-LA!",
+      "description": "At our December Christmas special, the kids made cheesecake together and donated toys to Children's Hospital of Orange County (CHOC). Thank you to the families who gave toys and to CAST-LA for making the event free!",
       "highlights": [
-        "Share Christmas warmth with children at CHOC — bring 1–2 wish-list gifts",
-        "Make French chocolate crepes and cheesecake",
-        "Decorate gingerbread people"
+        "Made cheesecake together",
+        "Donated toys to children at CHOC"
       ],
-      "notice": "Help bring Christmas warmth to children at Children's Hospital of Orange County (CHOC)! Please choose 1–2 gifts from the <a href=\"https://www.amazon.com/hz/wishlist/ls/K8PM2XPAVGPF/ref=hz_ls_biz_ex\" target=\"_blank\" rel=\"noopener\">CHOC wish list ↗</a>. At checkout, select <strong>Ship to your own home</strong>, not the default donation address. Bring your gifts to the event on <strong>December 6</strong>.",
+      "eventPhotos": [
+        "pic/Event/2026_12/255.jpeg",
+        "pic/Event/2026_12/257.jpeg",
+        "pic/Event/2026_12/264.jpeg",
+        "pic/Event/2026_12/267.jpeg",
+        "pic/Event/2026_12/268.jpeg",
+        "pic/Event/2026_12/269.jpeg",
+        "pic/Event/2026_12/270.jpeg",
+        "pic/Event/2026_12/271.jpeg",
+        "pic/Event/2026_12/274.jpeg",
+        "pic/Event/2026_12/IMG_8874.jpeg"
+      ],
       "walkIn": false,
-      "joinUrl": "https://docs.google.com/forms/d/e/1FAIpQLSe38WGz7_wITXhdvh_Nrnwd8liLpsGgEfs6-h6am1XTA1cDtA/viewform",
+      "joinUrl": "",
       "youtubeUrl": "",
       "photoUrl": ""
     },
     {
       "id": "coming-soon-2027-01",
-      "title": "🔜 Coming Soon",
-      "emoji": "🔜",
-      "date": "2027-01-03",
-      "dateLabel": "Sun, Jan 3, 2027 • 4:00 – 5:30 PM",
-      "monthLabel": "Jan",
-      "location": "Heritage Community Center",
+      "title": "South Korea — Bibimbap & Dalgona Candy",
+      "emoji": "🇰🇷",
+      "date": "2027-01-10",
+      "dateLabel": "Sun, Jan 10, 2027 • 4:00 – 5:30 PM",
+      "monthLabel": "Jan 10",
+      "location": "Harvard Community Center, 14701 Harvard Ave, Irvine, CA 92606",
       "audience": "Family-friendly",
-      "description": "Our January country and dish are still simmering! Stay tuned — the full lineup will be revealed soon.",
+      "description": "Explore South Korean food and culture with two hands-on recipes: bibimbap, a mixed rice bowl with colorful toppings, and dalgona, a crisp Korean sugar candy.",
+      "gallery": [
+        { "src": "pic/Korea/bibimbap.png", "caption": "Bibimbap topped with a fried egg and colorful vegetables" },
+        { "src": "pic/Korea/dalgona-candy.png", "caption": "Dalgona candy with star, circle, and triangle shapes" }
+      ],
       "walkIn": true,
       "joinUrl": "",
       "youtubeUrl": "",

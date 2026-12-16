@@ -25,6 +25,7 @@ const FOLDERS = [
   "pic/Event/2026_09",
   "pic/Event/2026_10",
   "pic/Event/2026_11",
+  "pic/Event/2026_12",
 ];
 
 const IMAGE_EXT = new Set([".jpg", ".jpeg", ".png", ".gif", ".webp"]);

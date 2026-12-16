@@ -12,8 +12,8 @@ globe.
 
 | Page | File | Purpose |
 |------|------|---------|
-| Home | `index.html` | Hero video + "Did you know…" + manifesto + CTAs |
-| About | `about.html` | The story and mission behind the project |
+| Home | `index.html` | Photo carousel, next event, and world map of past cooking events |
+| About | `about.html` | The club's history, cooking events, community giving, and leadership |
 | Events | `events.html` | Upcoming monthly events and culture days |
 | Past Events | `past-events.html` | Archive (empty state to start) |
 | Teams & Missions | `teams.html` | How kid-led teams and missions work |
@@ -78,11 +78,14 @@ This repo is already set up for GitHub Pages.
 - **Events** — edit `data/events.json`; the home-page preview and upcoming
   event cards are rendered automatically. Include confirmed dates, locations,
   registration links, and any special pricing or donation instructions in the
-  event details. The December 6, 2026 Christmas special is free, sponsored by
-  CAST-LA, and collects wish-list gifts for Children's Hospital of Orange County
-  (CHOC).
+  event details.
 - **Past Events** — events move to `past-events.html` automatically after
   their date. Update their entry in `data/events.json` with photos or recap links.
+  To credit a confirmed host, set `host.name` to their public display name
+  and `host.profileId` to their leadership profile's ID in `about.html`.
+- **Home map** — for a new country-themed event, add its country code to the
+  highlight rule in `assets/world-map.svg` and update the map description and country
+  links in `index.html`. Link to the event's ID in the Past Events archive.
 - **Event photos** — keep event-day photos in `pic/Event/YYYY_MM/` using the
   event's year and zero-padded month (for example, `pic/Event/2026_11/`),
   separate from country-specific dish previews and flyers.
@@ -91,7 +94,9 @@ This repo is already set up for GitHub Pages.
   `node scripts/build-manifest.js` to generate their image lists.
 - **Colors** — tweak CSS variables in `assets/css/styles.css` under `:root`.
 
-**YouTube channel:** <https://www.youtube.com/@Letstastetheworld-w2u>
+**Find the club:** [YouTube](https://www.youtube.com/@tastetheworldclub) ·
+[Instagram](https://www.instagram.com/tastetheworld.club/) ·
+[Discord](https://discord.gg/hh5T7wAz4)
 
 ---
 
