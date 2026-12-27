@@ -278,13 +278,23 @@ section {
   background: #000;
 }
 
-/* Hero photo carousel (reuses .video-frame sizing) */
+/* Hero photo carousel */
+.carousel {
+  aspect-ratio: 4 / 3;
+}
+.carousel::before {
+  content: "";
+  position: absolute;
+  inset: -20px;
+  background: var(--slide-background, none) center / cover;
+  filter: blur(14px) brightness(.75);
+}
 .carousel .carousel-img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   opacity: 0;
   transition: opacity .8s ease;
   pointer-events: none;
@@ -722,19 +732,23 @@ section {
   font-size: 1.15rem;
 }
 .event-photos .event-gallery {
+  display: block;
   max-width: none;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-count: 3;
+}
+.event-photos .event-gallery-item {
+  break-inside: avoid;
+  margin-bottom: .7rem;
 }
 .event-photos .event-gallery-item img {
-  height: 160px;
+  height: auto;
 }
 @media (max-width: 640px) {
-  .event-gallery,
-  .event-photos .event-gallery {
+  .event-gallery {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-  .event-gallery-item img,
-  .event-photos .event-gallery-item img { height: 110px; }
+  .event-gallery-item img { height: 110px; }
+  .event-photos .event-gallery { column-count: 2; }
 }
 
 /* "X going" RSVP count badge */

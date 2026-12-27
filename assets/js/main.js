@@ -685,11 +685,17 @@ async function setupHeroCarousel() {
   }
 
   const slides = Array.from(carousel.querySelectorAll(".carousel-img"));
-  if (slides.length < 2) return;
+  if (!slides.length) return;
 
   const dotsWrap = document.getElementById("hero-carousel-dots");
   let index = slides.findIndex(s => s.classList.contains("is-active"));
   if (index < 0) index = 0;
+
+  function updateBackground() {
+    carousel.style.setProperty("--slide-background", `url("${slides[index].src}")`);
+  }
+  updateBackground();
+  if (slides.length === 1) return;
 
   // Build navigation dots
   const dots = slides.map((_, i) => {
@@ -706,6 +712,7 @@ async function setupHeroCarousel() {
     slides[index].classList.remove("is-active");
     dots[index] && dots[index].classList.remove("is-active");
     index = (next + slides.length) % slides.length;
+    updateBackground();
     slides[index].classList.add("is-active");
     dots[index] && dots[index].classList.add("is-active");
     if (fromClick) restart();
