@@ -1174,7 +1174,6 @@ section {
 }
 .video-card .body { padding: 1rem 1.2rem 1.2rem; }
 .video-card .body h3 { margin-bottom: .2rem; }
-.video-card .body small { color: var(--ink-soft); }
 
 /* ---------- Form ---------- */
 .form-wrap {

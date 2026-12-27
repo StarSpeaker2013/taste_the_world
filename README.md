@@ -76,7 +76,7 @@ This repo is already set up for GitHub Pages.
   your new hero video ID once it's ready.
 - **Add a video** — `videos.html` is updated manually. Copy an existing
   `.video-card` block to the top of the Shorts or Videos grid, change the
-  YouTube `embed/VIDEO_ID`, and update the iframe title and visible copy.
+  YouTube `embed/VIDEO_ID`, and update the iframe title and card title.
 - **Events** — edit `data/events.json`; the home-page preview and upcoming
   event cards are rendered automatically. Include confirmed dates, locations,
   registration links, and any special pricing or donation instructions in the
