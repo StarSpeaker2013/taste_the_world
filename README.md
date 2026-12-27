@@ -16,6 +16,7 @@ globe.
 | About | `about.html` | The club's history, cooking events, community giving, and leadership |
 | Events | `events.html` | Upcoming monthly events and culture days |
 | Past Events | `past-events.html` | Archive (empty state to start) |
+| Light the World | `light-the-world.html` | Giving projects, Sudan fundraiser and QR code, and impact map |
 | Teams & Missions | `teams.html` | How kid-led teams and missions work |
 | Videos | `videos.html` | Weekly YouTube episodes (7 videos embedded from the channel) |
 
@@ -90,6 +91,11 @@ This repo is already set up for GitHub Pages.
   in date order, using the first gallery image, event photo, or flyer. The world
   overview highlights only countries with past events, regardless of playback. The static
   SVG highlights and country links in `index.html` are the no-script fallback.
+- **Light the World** — update giving projects and their map pins in
+  `light-the-world.html`. Keep project photos in `pic/lightTheWorld/`, with one
+  folder per project. Keep the source and license in the caption when replacing
+  a third-party photo. If the fundraising URL changes, update both the donation
+  button and `assets/sudan-donation-qr.png` to point to the new URL.
 - **Event photos** — keep event-day photos in `pic/Event/YYYY_MM/` using the
   event's year and zero-padded month (for example, `pic/Event/2026_11/`),
   separate from country-specific dish previews and flyers.

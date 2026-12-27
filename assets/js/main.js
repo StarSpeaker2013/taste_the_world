@@ -59,6 +59,7 @@ const NAV_LINKS = [
   { href: "about.html",       label: "About" },
   { href: "events.html",      label: "Events" },
   { href: "past-events.html", label: "Past Events" },
+  { href: "light-the-world.html", label: "Light the World" },
   { href: "videos.html",      label: "Videos" },
 ];
 

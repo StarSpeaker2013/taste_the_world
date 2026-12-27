@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="robots" content="noindex" />
+  <title>Donate for Sudan Poster — Taste the World Club</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet" />
+  <style>
+    @page { size: letter; margin: 0; }
+    :root {
+      --ink: #2a1f1a;
+      --terracotta: #e8593c;
+      --mustard: #f5b800;
+      --cream: #fff7e6;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; background: #ddd; }
+    body {
+      font-family: "Nunito", system-ui, sans-serif;
+      color: var(--ink);
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+    .poster {
+      width: 8.5in;
+      height: 11in;
+      margin: 0 auto;
+      padding: .4in .5in .35in;
+      background: var(--cream);
+      display: flex;
+      flex-direction: column;
+      gap: .12in;
+      overflow: hidden;
+    }
+    h1, h2 { font-family: "Fredoka", sans-serif; margin: 0; line-height: 1.05; }
+    p { margin: 0; }
+
+    .poster-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px dashed var(--mustard);
+      padding-bottom: .1in;
+    }
+    .club { display: flex; align-items: center; gap: .12in; }
+    .club img { width: .72in; height: auto; }
+    .club strong { display: block; font-family: "Fredoka", sans-serif; font-size: 22pt; color: var(--terracotta); line-height: 1; }
+    .club span { font-weight: 800; font-size: 11pt; letter-spacing: .08em; text-transform: uppercase; }
+    .castla img { width: .82in; height: auto; display: block; }
+
+    .title { text-align: center; }
+    .title h1 { font-size: 40pt; }
+    .title p { font-family: "Fredoka", sans-serif; font-size: 20pt; color: var(--terracotta); margin-top: .04in; }
+
+    .photo { margin: 0; }
+    .photo img {
+      display: block;
+      width: 100%;
+      height: 2.15in;
+      object-fit: cover;
+      border: 3px solid var(--ink);
+      border-radius: 16px;
+    }
+    .photo figcaption { font-size: 8pt; margin-top: .03in; }
+
+    .facts { display: grid; grid-template-columns: 1fr 2.2in; gap: .2in; align-items: start; }
+    .stat { font-size: 12pt; line-height: 1.35; }
+    .stat .big { font-family: "Fredoka", sans-serif; font-size: 22pt; color: var(--terracotta); }
+    .why { font-size: 10.5pt; line-height: 1.35; margin-top: .06in; }
+
+    table { width: 100%; border-collapse: collapse; margin-top: .1in; font-size: 9.5pt; background: #fff; border: 2px solid var(--ink); }
+    caption { text-align: left; font-weight: 800; font-size: 10.5pt; margin-bottom: .04in; }
+    th, td { padding: .04in .07in; text-align: left; border-bottom: 1px solid #e3d9c6; }
+    thead th { background: var(--mustard); }
+    tbody tr:last-child { background: #fde4dc; }
+
+    .locator { margin: 0; }
+    .locator svg { display: block; width: 100%; height: auto; border: 2px solid var(--ink); border-radius: 12px; }
+    .locator-country { fill: var(--terracotta); stroke: var(--ink); stroke-width: .8; }
+    .locator text { fill: #4a4a4a; font: 600 6px "Nunito", sans-serif; text-anchor: middle; }
+    .locator text.label { fill: #fff; font-size: 8px; font-weight: 800; }
+    .locator text.sea { fill: #3b7c86; font-style: italic; }
+    .locator text.region { fill: #8a9a86; font-size: 11px; font-weight: 800; letter-spacing: 2px; }
+
+    .ask {
+      margin-top: auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: .25in;
+      background: var(--mustard);
+      border: 3px solid var(--ink);
+      border-radius: 18px;
+      padding: .18in .25in;
+    }
+    .ask h2 { font-size: 24pt; }
+    .ask p { font-size: 13pt; margin-top: .06in; line-height: 1.3; }
+    .ask .tea { font-weight: 800; }
+    .qr { text-align: center; }
+    .qr img { width: 1.45in; height: 1.45in; display: block; background: #fff; padding: .06in; border-radius: 8px; }
+    .qr span { display: block; font-family: "Fredoka", sans-serif; font-size: 13pt; margin-top: .04in; }
+
+    .sources { font-size: 7pt; color: #555; line-height: 1.3; }
+
+    @media print {
+      html, body { background: none; }
+      .poster { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster">
+    <header class="poster-head">
+      <div class="club">
+        <img src="../logo.png" alt="Taste the World Club logo" />
+        <div>
+          <strong>Taste the World Club</strong>
+          <span>Light the World</span>
+        </div>
+      </div>
+      <div class="castla"><img src="../pic/castla-logo.png" alt="CAST-LA logo" /></div>
+    </header>
+
+    <section class="title">
+      <h1>Donate for Sudan</h1>
+      <p>Help us share 1,000 meals</p>
+    </section>
+
+    <figure class="photo">
+      <img src="../pic/lightTheWorld/Sudan01/sudan2_homecard.avif" alt="A mother shares a simple meal with her children on a mat inside a straw shelter" />
+      <figcaption>Photo: ShareTheMeal</figcaption>
+    </figure>
+
+    <section class="facts">
+      <div>
+        <p class="stat">Around <strong class="big">24.6 million people</strong> in Sudan are projected to face crisis levels of hunger or worse, with famine confirmed in some areas.</p>
+        <p class="why">Since war began in April 2023, fighting has forced millions from their homes, disrupted farming and markets, and made it harder to deliver food. Rising prices make it even harder for families to buy what they need.</p>
+        <table>
+          <caption>What a day's work buys in Sudan</caption>
+          <thead>
+            <tr><th scope="col">When</th><th scope="col">A day's wage</th><th scope="col">Sorghum it buys</th><th scope="col">Feeds a family of 6 for</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Apr 2023</th><td>about $6.20</td><td>about 10.6 kg</td><td>about 3.5 days</td></tr>
+            <tr><th scope="row">Feb 2026</th><td>about $4.50</td><td>about 10.5 kg</td><td>about 3.5 days</td></tr>
+            <tr><th scope="row">Sep 2026</th><td>about $2.70</td><td>about 5.6 kg</td><td>about 1.9 days</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <figure class="locator">
+        <svg viewBox="445 140 220 210" role="img" aria-label="Map of Africa with Sudan highlighted">
+          <rect x="445" y="140" width="220" height="210" fill="#e6f4f4" />
+          <use href="../assets/world-map.svg#world-land" />
+          <use class="locator-country" href="../assets/world-map.svg#SD" />
+          <text class="label" x="583" y="209">SUDAN</text>
+          <text x="580" y="178">Egypt</text>
+          <text x="586" y="233">South Sudan</text>
+          <text class="sea" x="609" y="190">Red Sea</text>
+          <text x="536" y="200">Chad</text>
+          <text x="621" y="216">Ethiopia</text>
+          <text class="region" x="540" y="285">AFRICA</text>
+        </svg>
+      </figure>
+    </section>
+
+    <section class="ask">
+      <div>
+        <h2>One bubble tea ≈ a week of meals</h2>
+        <p class="tea">About $0.80 can feed a child for a day through WFP's ShareTheMeal.</p>
+        <p>Scan the code to join our ShareTheMeal challenge and help us reach <strong>1,000 meals</strong> for families in Sudan.</p>
+      </div>
+      <div class="qr">
+        <img src="../assets/sudan-donation-qr.png" alt="QR code for the Taste the World Club ShareTheMeal fundraiser" />
+        <span>Scan to donate</span>
+      </div>
+    </section>
+
+    <p class="sources">Sources: ShareTheMeal Sudan campaign (Nov 2026); WFP Sudan Market Monitor (national average casual-labor wages and sorghum prices, parallel-market exchange rates). Family estimate assumes about 0.5 kg of sorghum per person per day; some 2026 figures are estimated from WFP's reported monthly changes. $0.80 is ShareTheMeal's global average cost to feed a child for a day. tastetheworld.club</p>
+  </main>
+</body>
+</html>
