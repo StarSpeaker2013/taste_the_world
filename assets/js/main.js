@@ -472,11 +472,10 @@ function todayMidnight() {
 // Auto "🔜 NEXT UP" banner shown at the top of the home page.
 // Renders the soonest upcoming event into #home-next-event using the
 // existing .kickoff-banner styles. Hides itself if nothing is upcoming.
-async function renderHomeNextEvent() {
+function renderHomeNextEvent(events) {
   const mount = document.getElementById("home-next-event");
   if (!mount) return;
 
-  const events = await loadEvents();
   const today = todayMidnight();
   const upcoming = events
     .filter(e => {
@@ -649,6 +648,193 @@ async function renderPastEvents() {
   if (target && mount.contains(target)) target.scrollIntoView({ behavior: "instant" });
 }
 
+// ---- Culinary journey (home page) ----
+async function setupJourney(events) {
+  const root = document.querySelector(".food-map");
+  if (!root) return;
+  const today = todayMidnight();
+  const stops = events.filter(e => e.map && parseEventDate(e.date))
+    .sort((a, b) => parseEventDate(a.date) - parseEventDate(b.date));
+  const next = stops.findIndex(e => parseEventDate(e.date) >= today);
+  if (next !== -1) stops.splice(next + 1);
+  if (!stops.length) return;
+
+  const stage = root.querySelector(".journey");
+  const image = stage.querySelector(".food-map-image");
+  const card = stage.querySelector(".journey-card");
+  const toggle = root.querySelector(".journey-toggle");
+  const list = root.querySelector(".food-map-links");
+  const response = await fetch(image.src);
+  if (!response.ok) throw new Error(`Map request failed: ${response.status}`);
+  const source = new DOMParser().parseFromString(await response.text(), "image/svg+xml");
+  const land = source.querySelector("svg > g");
+  if (!land) throw new Error("Missing country outlines in world map");
+  land.classList.add("land");
+  const world = stage.querySelector(".journey-world");
+  const countries = new Map(stops.filter((_, i) => i !== next)
+    .map(event => [event.map.country, event.title.split(" — ")[0]]));
+  const overview = land.cloneNode(true);
+  overview.querySelectorAll("path").forEach(path => {
+    path.classList.toggle("visited", countries.has(path.id));
+    path.removeAttribute("id");
+  });
+  world.querySelector("svg").append(overview);
+  world.querySelector("strong").textContent = `${countries.size} ${countries.size === 1 ? "country" : "countries"} visited`;
+  world.querySelector("span").textContent = [...countries.values()].join(" · ");
+
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.classList.add("food-map-image");
+  svg.setAttribute("aria-label", "Culinary journey by country");
+  svg.append(land);
+  function draw(tag, attrs) {
+    const el = document.createElementNS(svg.namespaceURI, tag);
+    for (const [key, value] of Object.entries(attrs)) el.setAttribute(key, value);
+    svg.append(el);
+    return el;
+  }
+
+  const xs = stops.map(e => e.map.x);
+  const ys = stops.map(e => e.map.y);
+  const width = Math.max(210, Math.max(...xs) - Math.min(...xs) + 60,
+    (Math.max(...ys) - Math.min(...ys) + 75) * 1.5);
+  const left = (Math.min(...xs) + Math.max(...xs) - width) / 2;
+  const top = (Math.min(...ys) + Math.max(...ys) - width / 1.5) / 2 - 6;
+  svg.setAttribute("viewBox", `${left} ${top} ${width} ${width / 1.5}`);
+
+  const routes = stops.slice(1).map((event, i) => {
+    const a = stops[i].map, b = event.map;
+    const cx = (a.x + b.x) / 2 + (b.y - a.y) * .32;
+    const cy = (a.y + b.y) / 2 - (b.x - a.x) * .32;
+    return draw("path", { class: "route", d: `M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}` });
+  });
+  const items = stops.map((event, i) => {
+    const { country, x, y } = event.map;
+    const outline = land.querySelector(`#${country}`);
+    if (!outline) throw new Error(`Unknown country on map: ${country}`);
+    const [name, dish] = event.title.split(" — ");
+    const href = `${i === next ? "events" : "past-events"}.html#${event.id}`;
+    const link = draw("a", { href, "aria-label": event.title });
+    land.insertBefore(link, outline);
+    link.append(outline);
+    outline.classList.toggle("next", i === next);
+    const pin = draw("circle", { cx: x, cy: y, r: 4, class: i === next ? "pin next-pin" : "pin" });
+    const label = draw("text", { x, y: y + 1.7, "text-anchor": "middle", "font-size": 5, "font-weight": 800 });
+    label.textContent = i + 1;
+    const marker = draw("a", { href, tabindex: -1, "aria-label": event.title });
+    marker.append(pin, label);
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = `${i + 1}. ${name}${i === next ? " · Next" : ""}`;
+    const li = document.createElement("li");
+    li.append(button);
+    button.addEventListener("click", () => {
+      paused = true;
+      arrive(i);
+      sync();
+    });
+    return { outline, pin, li, button, name, dish, href };
+  });
+  const pulse = draw("circle", { class: "pulse", r: 5, "pointer-events": "none" });
+  const plane = draw("path", {
+    d: "M8 0 Q7 -1.5 4 -1.5 H2 L-2 -7 H-4 L-3 -1.5 H-6 L-8 -4 H-9 L-8 0 L-9 4 H-8 L-6 1.5 H-3 L-4 7 H-2 L2 1.5 H4 Q7 1.5 8 0Z",
+    fill: "#fff", stroke: "#2a1f1a", "stroke-width": .8, "pointer-events": "none"
+  });
+  image.replaceWith(svg);
+  list.replaceChildren(...items.map(item => item.li));
+  stage.classList.add("ready");
+  world.hidden = false;
+  card.hidden = false;
+  toggle.hidden = stops.length < 2;
+
+  const last = stops.length - 1;
+  const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+  let index, elapsed, previous, frame;
+  let visible = false, hovering = false, paused = reduced.matches;
+  function arrive(i) {
+    index = i;
+    elapsed = 0;
+    const event = stops[i];
+    const { name, dish, href } = items[i];
+    const date = parseEventDate(event.date);
+    const photo = event.gallery?.[0] || event.eventPhotos?.[0] || event.flyer;
+    const img = card.querySelector("img");
+    img.hidden = !photo;
+    if (photo) img.src = typeof photo === "string" ? photo : photo.src;
+    card.href = href;
+    card.querySelector(".journey-date").textContent =
+      `${i === next ? "Next stop" : `Stop ${i + 1}`} · ${MONTH_SHORT[date.getMonth()]} ${date.getFullYear()}`;
+    const heading = card.querySelector("strong");
+    heading.textContent = name;
+    if (!reduced.matches) {
+      heading.animate([{ transform: "translateY(5px)", opacity: .5 }, { transform: "none", opacity: 1 }], 350);
+    }
+    card.querySelector(".journey-dish").textContent = dish || "";
+    card.querySelector(".journey-action").textContent = i === next ? "Event details →" : "View memories →";
+    items.forEach(({ outline, pin, button }, j) => {
+      outline.classList.toggle("visited", j <= i);
+      outline.classList.toggle("current", j === i);
+      pin.classList.toggle("current-pin", j === i);
+      if (j === i) button.setAttribute("aria-current", "step");
+      else button.removeAttribute("aria-current");
+    });
+    routes.forEach((route, j) => route.style.display = j < i ? "" : "none");
+    pulse.setAttribute("cx", event.map.x);
+    pulse.setAttribute("cy", event.map.y);
+    plane.style.display = "none";
+  }
+
+  const stopMs = 3000;
+  const flightMs = 1200;
+  function tick(now) {
+    elapsed += previous === undefined ? 0 : now - previous;
+    previous = now;
+    if (index === last) {
+      if (elapsed >= stopMs) arrive(0);
+    } else if (elapsed >= stopMs + flightMs) {
+      arrive(index + 1);
+    } else if (elapsed >= stopMs) {
+      const route = routes[index];
+      route.style.display = "";
+      const distance = route.getTotalLength() * (elapsed - stopMs) / flightMs;
+      const p = route.getPointAtLength(distance);
+      const q = route.getPointAtLength(distance + .1);
+      const angle = Math.atan2(q.y - p.y, q.x - p.x) * 180 / Math.PI;
+      plane.style.display = "";
+      plane.setAttribute("transform", `translate(${p.x} ${p.y}) rotate(${angle})`);
+    }
+    frame = requestAnimationFrame(tick);
+  }
+  function sync() {
+    cancelAnimationFrame(frame);
+    previous = undefined;
+    const playing = visible && !hovering && !paused && last > 0;
+    stage.classList.toggle("playing", playing);
+    toggle.textContent = !paused ? "Pause journey" : index === last ? "Replay journey" : "Play journey";
+    if (playing) frame = requestAnimationFrame(tick);
+  }
+  toggle.addEventListener("click", () => {
+    if (paused && index === last) arrive(0);
+    paused = !paused;
+    sync();
+  });
+  card.addEventListener("pointerenter", e => {
+    if (e.pointerType === "mouse") { hovering = true; sync(); }
+  });
+  card.addEventListener("pointerleave", () => { hovering = false; sync(); });
+  card.addEventListener("focus", () => { paused = true; sync(); });
+  arrive(reduced.matches ? last : 0);
+  sync();
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.intersectionRatio >= .25;
+      sync();
+    }, { threshold: .25 }).observe(stage);
+  } else {
+    visible = true;
+    sync();
+  }
+}
+
 // ---- Hero photo carousel (home page) ----
 // If the carousel has a data-images-dir attribute, we fetch that folder's
 // `index.json` (generated by scripts/build-manifest.js) and build the slides
@@ -746,7 +932,12 @@ function init() {
   injectChrome();
   setupWebAnalytics();
   setupReveal();
-  renderHomeNextEvent();
+  if (document.getElementById("home-next-event")) {
+    loadEvents().then(events => {
+      renderHomeNextEvent(events);
+      setupJourney(events).catch(err => console.error("Journey map failed:", err));
+    });
+  }
   renderUpcomingEvents();
   renderPastEvents();
   setupHeroCarousel();

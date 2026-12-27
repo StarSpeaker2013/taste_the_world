@@ -28,6 +28,7 @@
     },
     {
       "id": "vietnam-springroll-pandan-2026",
+      "map": { "country": "VN", "x": 793, "y": 213 },
       "host": { "name": "Abby", "profileId": "abby" },
       "title": "Vietnam — Fresh Spring Rolls & Pandan Sweets",
       "emoji": "🌿",
@@ -70,6 +71,7 @@
     },
     {
       "id": "china-mooncake-2026",
+      "map": { "country": "CN", "x": 776, "y": 150 },
       "host": { "name": "Andy", "profileId": "andy-wang" },
       "title": "China — Mid-Autumn Mooncakes",
       "emoji": "🥮",
@@ -109,6 +111,7 @@
     },
     {
       "id": "japan-sushi-2026",
+      "map": { "country": "JP", "x": 875, "y": 151 },
       "host": { "name": "Raina", "profileId": "raina" },
       "title": "Japan — Sushi",
       "emoji": "🍣",
@@ -148,6 +151,7 @@
     },
     {
       "id": "thailand-loy-krathong-2026",
+      "map": { "country": "TH", "x": 772, "y": 207 },
       "host": { "name": "Victoria", "profileId": "victoria" },
       "title": "Thailand — Loy Krathong, Bua Loy & Thai Roti",
       "emoji": "🇹🇭",
@@ -213,6 +217,7 @@
     },
     {
       "id": "coming-soon-2027-01",
+      "map": { "country": "KR", "x": 845, "y": 152 },
       "title": "South Korea — Bibimbap & Dalgona Candy",
       "emoji": "🇰🇷",
       "date": "2027-01-10",

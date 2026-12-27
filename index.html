@@ -103,17 +103,31 @@
   <section class="food-map" aria-labelledby="food-map-title">
     <div class="container">
       <div class="section-title">
-        <h2 id="food-map-title">Our culinary world map</h2>
-        <p>Explore the countries featured at our past cooking events. Pick a country below to revisit the dishes we made.</p>
+        <h2 id="food-map-title">Our culinary journey</h2>
+        <p>Follow the flight or pick a stop to explore what we cooked.</p>
       </div>
-      <img class="food-map-image" src="assets/world-map.svg" width="1000" height="500" loading="lazy"
-           alt="World map highlighting Vietnam, China, Japan, and Thailand in orange." />
-      <ul class="food-map-links" aria-label="Countries featured at past events" role="list">
+      <div class="journey">
+        <img class="food-map-image" src="assets/world-map.svg" width="1000" height="500" loading="lazy"
+             alt="World map highlighting Vietnam, China, Japan, and Thailand in orange." />
+        <figure class="journey-world" hidden>
+          <svg class="food-map-image" viewBox="0 0 1000 500" aria-hidden="true"></svg>
+          <figcaption><strong></strong> <span></span></figcaption>
+        </figure>
+        <a class="journey-card" hidden>
+          <img alt="" loading="lazy" />
+          <span class="journey-date"></span>
+          <strong></strong>
+          <span class="journey-dish"></span>
+          <span class="journey-action"></span>
+        </a>
+      </div>
+      <ul class="food-map-links" aria-label="Journey stops" role="list">
         <li><a href="past-events.html#vietnam-springroll-pandan-2026">Vietnam</a></li>
         <li><a href="past-events.html#china-mooncake-2026">China</a></li>
         <li><a href="past-events.html#japan-sushi-2026">Japan</a></li>
         <li><a href="past-events.html#thailand-loy-krathong-2026">Thailand</a></li>
       </ul>
+      <button class="journey-toggle" type="button" hidden>Pause journey</button>
     </div>
   </section>
 

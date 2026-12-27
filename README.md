@@ -12,7 +12,7 @@ globe.
 
 | Page | File | Purpose |
 |------|------|---------|
-| Home | `index.html` | Photo carousel, next event, and world map of past cooking events |
+| Home | `index.html` | Photo carousel, next event, and animated culinary journey |
 | About | `about.html` | The club's history, cooking events, community giving, and leadership |
 | Events | `events.html` | Upcoming monthly events and culture days |
 | Past Events | `past-events.html` | Archive (empty state to start) |
@@ -83,9 +83,13 @@ This repo is already set up for GitHub Pages.
   their date. Update their entry in `data/events.json` with photos or recap links.
   To credit a confirmed host, set `host.name` to their public display name
   and `host.profileId` to their leadership profile's ID in `about.html`.
-- **Home map** — for a new country-themed event, add its country code to the
-  highlight rule in `assets/world-map.svg` and update the map description and country
-  links in `index.html`. Link to the event's ID in the Past Events archive.
+- **Home map** — add `"map": { "country": "VN", "x": 793, "y": 213 }` to a
+  country-themed event in `data/events.json`, using its country path ID and a point
+  inside that path in `assets/world-map.svg` (1000 × 500 coordinates). Use the title
+  format `Country — Dish`. The journey shows past stops and the next mapped event
+  in date order, using the first gallery image, event photo, or flyer. The world
+  overview highlights only countries with past events, regardless of playback. The static
+  SVG highlights and country links in `index.html` are the no-script fallback.
 - **Event photos** — keep event-day photos in `pic/Event/YYYY_MM/` using the
   event's year and zero-padded month (for example, `pic/Event/2026_11/`),
   separate from country-specific dish previews and flyers.
