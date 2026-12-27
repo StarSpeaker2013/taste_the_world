@@ -18,7 +18,7 @@ globe.
 | Past Events | `past-events.html` | Archive (empty state to start) |
 | Light the World | `light-the-world.html` | Giving projects, Sudan fundraiser and QR code, and impact map |
 | Teams & Missions | `teams.html` | How kid-led teams and missions work |
-| Videos | `videos.html` | Weekly YouTube episodes (7 videos embedded from the channel) |
+| Videos | `videos.html` | Embedded YouTube Shorts and videos from the club's channel |
 
 Plus:
 
@@ -74,8 +74,9 @@ This repo is already set up for GitHub Pages.
 
 - **Hero video** — replace the YouTube ID `teLaFd6qhcY` in `index.html` with
   your new hero video ID once it's ready.
-- **Add a video** — in `videos.html`, copy an existing `.video-card` block,
-  change the YouTube `embed/VIDEO_ID`, and update the title/description.
+- **Add a video** — `videos.html` is updated manually. Copy an existing
+  `.video-card` block to the top of the Shorts or Videos grid, change the
+  YouTube `embed/VIDEO_ID`, and update the iframe title and visible copy.
 - **Events** — edit `data/events.json`; the home-page preview and upcoming
   event cards are rendered automatically. Include confirmed dates, locations,
   registration links, and any special pricing or donation instructions in the
