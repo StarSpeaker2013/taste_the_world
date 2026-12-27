@@ -82,6 +82,7 @@ This repo is already set up for GitHub Pages.
   event details.
 - **Past Events** — events move to `past-events.html` automatically after
   their date. Update their entry in `data/events.json` with photos or recap links.
+  A recap button only appears when `recapUrl` or `youtubeUrl` is set.
   To credit a confirmed host, set `host.name` to their public display name
   and `host.profileId` to their leadership profile's ID in `about.html`.
 - **Home map** — add `"map": { "country": "VN", "x": 793, "y": 213 }` to a
@@ -100,6 +101,8 @@ This repo is already set up for GitHub Pages.
   event's year and zero-padded month (for example, `pic/Event/2026_11/`),
   separate from country-specific dish previews and flyers.
   Update the event's `eventPhotos` paths and any recap or carousel references.
+  Hovering over photos does not move their frames; gallery thumbnails still
+  open the full-size photo in a new tab.
   For carousel folders, update `FOLDERS` in `scripts/build-manifest.js` and run
   `node scripts/build-manifest.js` to generate their image lists.
 - **Colors** — tweak CSS variables in `assets/css/styles.css` under `:root`.

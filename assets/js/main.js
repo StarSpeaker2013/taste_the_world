@@ -367,7 +367,7 @@ function eventCardHtml(e, { past = false } = {}) {
     : past
     ? (e.youtubeUrl
         ? `<a class="btn ghost" href="${e.youtubeUrl}" target="_blank" rel="noopener">Watch recap ↗</a>`
-        : `<span class="btn ghost" style="cursor:default;opacity:.7;">Recap coming</span>`)
+        : "")
     : (e.walkIn
         ? "" // no RSVP button for walk-in events
         : (e.joinUrl && e.joinUrl !== "#"
